@@ -1,4 +1,4 @@
-# RAG QA System for Learning
+# Intelligent Content Analyzer
 
 ## 1. Project Overview & Setup Instructions
 
@@ -38,6 +38,7 @@ A Retrieval-Augmented Generation (RAG) pipeline for question answering over user
    ```sh
    docker-compose up --build
    ```
+   Click on http://localhost:8501/ to access the streamlit application
 5. **Usage:**
    - Upload documents, process & index them, then ask questions via the web UI.
 

@@ -10,6 +10,17 @@ import nltk
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize, sent_tokenize
 from nltk.stem import WordNetLemmatizer
+from sentence_transformers import CrossEncoder
+
+class Reranker:
+    def __init__(self, model_name="cross-encoder/ms-marco-MiniLM-L-6-v2"):
+        self.reranker = CrossEncoder(model_name)
+
+    def rerank(self, query: str, docs: List[Dict[str, Any]], top_k: int = 5):
+        pairs = [(query, d["text"]) for d in docs]
+        scores = self.reranker.predict(pairs)
+        ranked = sorted(zip(docs, scores), key=lambda x: x[1], reverse=True)
+        return [doc for doc, _ in ranked[:top_k]]
 
 # Download required NLTK data
 try:

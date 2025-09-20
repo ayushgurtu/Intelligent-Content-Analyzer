@@ -1,3 +1,4 @@
+from utils.response_scorer import Reranker
 import os
 import pickle
 from typing import List, Dict, Any, Optional
@@ -118,11 +119,10 @@ class VectorStore:
         
         return len(documents)
 
-    def search(self, query: str, top_k: int = 5) -> List[Dict[str, Any]]:
-        """Search for similar documents."""
+    def search(self, query: str, top_k: int = 5, rerank: bool = True) -> List[Dict[str, Any]]:
+        """Search for similar documents, with optional reranking."""
         if self._vectorstore is None:
             return []
-        
         try:
             docs = self._vectorstore.similarity_search_with_score(query, k=top_k)
             results = []
@@ -132,6 +132,9 @@ class VectorStore:
                     "source": doc.metadata.get("source", "unknown"),
                     "score": float(score)
                 })
+            if rerank and results:
+                reranker = Reranker()
+                results = reranker.rerank(query, results, top_k=top_k)
             return results
         except Exception as e:
             print(f"Search error: {e}")

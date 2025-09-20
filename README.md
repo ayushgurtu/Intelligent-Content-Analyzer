@@ -45,7 +45,7 @@ A Retrieval-Augmented Generation (RAG) pipeline for question answering over user
 
 ## 2. Architecture Overview
 
-![System Flow Diagram](images/architecture_flow.png)
+![System Flow Diagram](images/architecture_diagram.png)
 
 **System Flow:**
 1. **Document Upload:** User uploads files via Streamlit UI.

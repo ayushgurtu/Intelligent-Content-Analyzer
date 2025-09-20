@@ -65,10 +65,6 @@ coverage.xml
 logs/
 *.log
 
-# Data and index files
-data/
-faiss_index/
-
 # Docker
 *.pid
 

@@ -1,0 +1,62 @@
+# version: '3.8'
+
+services:
+  rag-qa-app:
+    build: .
+    container_name: rag-qa-system
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      # API Keys - Loaded from .env file
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+
+      # Streamlit configuration
+      STREAMLIT_SERVER_PORT: 8501
+      STREAMLIT_SERVER_ADDRESS: 0.0.0.0
+      STREAMLIT_SERVER_HEADLESS: "true"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+
+      # Application settings
+      LOG_LEVEL: ${LOG_LEVEL}
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB}
+    volumes:
+      - ./faiss_index:/app/faiss_index
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - rag-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: rag-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - rag-qa-app
+    restart: unless-stopped
+    networks:
+      - rag-network
+    profiles:
+      - production
+
+networks:
+  rag-network:
+    driver: bridge
+
+volumes:
+  faiss_index:
+  data:
+  logs:

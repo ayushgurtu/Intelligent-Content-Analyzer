@@ -112,15 +112,15 @@ def main():
     analytics = get_analytics()
 
     # API Keys section
-    with st.expander("API Keys & Options", expanded=False):
-        st.caption("Loaded automatically from .env. You can override below if needed.")
-        groq_key = st.text_input("Groq API Key", type="password", value=os.environ.get("GROQ_API_KEY", ""))
-        google_key = st.text_input("Google API Key (for embeddings)", type="password", value=os.environ.get("GOOGLE_API_KEY", ""))
+    # with st.expander("API Keys & Options", expanded=False):
+    #     st.caption("Loaded automatically from .env. You can override below if needed.")
+    #     groq_key = st.text_input("Groq API Key", type="password", value=os.environ.get("GROQ_API_KEY", ""))
+    #     google_key = st.text_input("Google API Key (for embeddings)", type="password", value=os.environ.get("GOOGLE_API_KEY", ""))
         
-        if groq_key:
-            os.environ["GROQ_API_KEY"] = groq_key
-        if google_key:
-            os.environ["GOOGLE_API_KEY"] = google_key
+    #     if groq_key:
+    #         os.environ["GROQ_API_KEY"] = groq_key
+    #     if google_key:
+    #         os.environ["GOOGLE_API_KEY"] = google_key
 
     # Document upload section
     st.markdown("### 1) Upload Documents")

@@ -108,6 +108,7 @@ def main():
     render_header()
 
     vs = get_vector_store()
+    vs.reset()
     qa = get_qa_system()
     analytics = get_analytics()
 
@@ -125,8 +126,8 @@ def main():
     # Document upload section
     st.markdown("### 1) Upload Documents")
     uploaded_files = st.file_uploader(
-        "Upload PDFs, DOCX, PPTX, TXT, HTML, CSV",
-        type=["pdf", "docx", "pptx", "txt", "html", "htm", "csv"],
+        "Upload Documents (PDF, DOCX, PPTX, TXT, HTML, CSV) or Images (JPG, PNG, JPEG, BMP, TIF, TIFF, WEBP, GIF, HEIC, HEIF)",
+        type=["pdf", "docx", "pptx", "txt", "html", "htm", "csv",".png",".jpg",".jpeg",".bmp",".tif",".tiff",".webp",".gif",".heic",".heif"],
         accept_multiple_files=True,
     )
 

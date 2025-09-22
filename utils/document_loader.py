@@ -7,9 +7,24 @@ from langchain_community.document_loaders import (
     UnstructuredPowerPointLoader,
     TextLoader,
     UnstructuredHTMLLoader,
-    CSVLoader
+    CSVLoader,
+    UnstructuredImageLoader,
 )
 from langchain_core.documents import Document
+
+# Common image extensions
+IMAGE_EXTENSIONS = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".webp",
+    ".gif",
+    ".heic",
+    ".heif",
+}
 
 
 def load_documents_from_files(files: List[Any]) -> List[Document]:
@@ -47,7 +62,11 @@ def load_documents_from_files(files: List[Any]) -> List[Document]:
             elif suffix == ".csv":
                 loader = CSVLoader(temp_path)
                 docs = loader.load()
+            elif suffix in IMAGE_EXTENSIONS:
+                loader = UnstructuredImageLoader(temp_path)
+                docs = loader.load()
             else:
+                print(f"Skipping unsupported file type: {name}")
                 continue
                 
             # Add source metadata to each document
@@ -73,7 +92,7 @@ def load_documents_from_directory(directory_path: str) -> List[Document]:
     Load all supported documents from a directory.
     """
     documents = []
-    supported_extensions = [".pdf", ".docx", ".pptx", ".txt", ".html", ".htm", ".csv"]
+    supported_extensions = [".pdf", ".docx", ".pptx", ".txt", ".html", ".htm", ".csv"] + list(IMAGE_EXTENSIONS)
     
     for filename in os.listdir(directory_path):
         if any(filename.lower().endswith(ext) for ext in supported_extensions):
@@ -93,6 +112,8 @@ def load_documents_from_directory(directory_path: str) -> List[Document]:
                     loader = UnstructuredHTMLLoader(file_path)
                 elif suffix == ".csv":
                     loader = CSVLoader(file_path)
+                elif suffix in IMAGE_EXTENSIONS:
+                    loader = UnstructuredImageLoader(file_path)
                 else:
                     continue
                 

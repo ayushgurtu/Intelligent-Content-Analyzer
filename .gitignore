@@ -75,6 +75,9 @@ Thumbs.db
 # Test outputs
 test/__pycache__/
 
+#FAISS index
+faiss_index/
+
 # Ignore architecture diagrams and images (optional)
 # image/
 # docs/

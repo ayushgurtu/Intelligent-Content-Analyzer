@@ -108,10 +108,10 @@ def main():
     render_header()
 
     vs = get_vector_store()
-    vs.reset()
+    # vs.reset()
     qa = get_qa_system()
     analytics = get_analytics()
-    analytics.clear_session_data()
+    # analytics.clear_session_data()
 
     # API Keys section
     # with st.expander("API Keys & Options", expanded=False):

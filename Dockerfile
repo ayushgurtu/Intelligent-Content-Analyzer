@@ -30,8 +30,13 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# Download NLTK data
-RUN python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('averaged_perceptron_tagger')"
+# Create NLTK data directory
+RUN mkdir -p /root/nltk_data
+
+# Download required NLTK data (including punkt_tab for NLTK>=3.9)
+RUN python -m nltk.downloader punkt punkt_tab stopwords averaged_perceptron_tagger wordnet
+
+ENV NLTK_DATA=/root/nltk_data
 
 # Copy application code
 COPY . .

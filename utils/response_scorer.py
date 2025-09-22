@@ -12,11 +12,25 @@ from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize, sent_tokenize
 from nltk.stem import WordNetLemmatizer
 from sentence_transformers import CrossEncoder
+import shutil
 
-# Writable path in Hugging Face Spaces
 NLTK_DATA_DIR = "/tmp/nltk_data"
 os.makedirs(NLTK_DATA_DIR, exist_ok=True)
 nltk.data.path.append(NLTK_DATA_DIR)
+
+# Download necessary resources
+resources = ["punkt", "stopwords", "wordnet"]
+for r in resources:
+    try:
+        nltk.data.find(f"{'tokenizers' if r=='punkt' else 'corpora'}/{r}")
+    except LookupError:
+        nltk.download(r, download_dir=NLTK_DATA_DIR, quiet=True)
+
+# Patch for punkt_tab
+punkt_dir = os.path.join(NLTK_DATA_DIR, "tokenizers", "punkt")
+punkt_tab_dir = os.path.join(NLTK_DATA_DIR, "tokenizers", "punkt_tab")
+if not os.path.exists(punkt_tab_dir):
+    shutil.copytree(punkt_dir, punkt_tab_dir)
 
 class Reranker:
     def __init__(self, model_name="cross-encoder/ms-marco-MiniLM-L-6-v2"):
@@ -28,22 +42,22 @@ class Reranker:
         ranked = sorted(zip(docs, scores), key=lambda x: x[1], reverse=True)
         return [doc for doc, _ in ranked[:top_k]]
 
-# Download required NLTK data
-try:
-    nltk.data.find('tokenizers/punkt')
-    nltk.data.find('corpora/stopwords')
-    nltk.data.find('corpora/wordnet')
-except LookupError:
-    import ssl
-    try:
-        _create_unverified_https_context = ssl._create_unverified_context
-    except AttributeError:
-        pass
-    else:
-        ssl._create_default_https_context = _create_unverified_https_context
-    nltk.download('punkt', download_dir=NLTK_DATA_DIR, quiet=True)
-    nltk.download('stopwords', download_dir=NLTK_DATA_DIR, quiet=True)
-    nltk.download('wordnet', download_dir=NLTK_DATA_DIR, quiet=True)
+# # Download required NLTK data
+# try:
+#     nltk.data.find('tokenizers/punkt')
+#     nltk.data.find('corpora/stopwords')
+#     nltk.data.find('corpora/wordnet')
+# except LookupError:
+#     import ssl
+#     try:
+#         _create_unverified_https_context = ssl._create_unverified_context
+#     except AttributeError:
+#         pass
+#     else:
+#         ssl._create_default_https_context = _create_unverified_https_context
+#     nltk.download('punkt', download_dir=NLTK_DATA_DIR, quiet=True)
+#     nltk.download('stopwords', download_dir=NLTK_DATA_DIR, quiet=True)
+#     nltk.download('wordnet', download_dir=NLTK_DATA_DIR, quiet=True)
 
 
 @dataclass

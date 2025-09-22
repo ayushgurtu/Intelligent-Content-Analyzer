@@ -53,6 +53,8 @@ pytest-cov>=4.1.0
 gunicorn>=21.2.0
 uvicorn>=0.23.0
 
+sentence-transformers>=2.0.0
+
 # Optional: For better performance
 # faiss-gpu>=1.7.4  # Uncomment if using GPU
 # torch>=2.0.0      # Uncomment if using PyTorch models

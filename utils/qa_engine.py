@@ -17,11 +17,11 @@ from .response_scorer import ResponseScorer, ResponseScore
 import streamlit as st
 
 def _use_groq() -> bool:
-    return bool(st.secrets["GROQ_API_KEY"])
+    return bool(os.getenv("GROQ_API_KEY"))
 
 
 def _use_google() -> bool:
-    return bool(st.secrets["GOOGLE_API_KEY"])
+    return bool(os.getenv("GOOGLE_API_KEY"))
 
 
 class QASystem:

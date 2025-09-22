@@ -1,3 +1,4 @@
+import os
 import re
 import math
 from typing import List, Dict, Any, Tuple, Optional
@@ -11,6 +12,11 @@ from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize, sent_tokenize
 from nltk.stem import WordNetLemmatizer
 from sentence_transformers import CrossEncoder
+
+# Writable path in Hugging Face Spaces
+NLTK_DATA_DIR = "/tmp/nltk_data"
+os.makedirs(NLTK_DATA_DIR, exist_ok=True)
+nltk.data.path.append(NLTK_DATA_DIR)
 
 class Reranker:
     def __init__(self, model_name="cross-encoder/ms-marco-MiniLM-L-6-v2"):
@@ -35,9 +41,9 @@ except LookupError:
         pass
     else:
         ssl._create_default_https_context = _create_unverified_https_context
-    nltk.download('punkt', quiet=True)
-    nltk.download('stopwords', quiet=True)
-    nltk.download('wordnet', quiet=True)
+    nltk.download('punkt', download_dir=NLTK_DATA_DIR, quiet=True)
+    nltk.download('stopwords', download_dir=NLTK_DATA_DIR, quiet=True)
+    nltk.download('wordnet', download_dir=NLTK_DATA_DIR, quiet=True)
 
 
 @dataclass

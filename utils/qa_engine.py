@@ -17,11 +17,11 @@ from .response_scorer import ResponseScorer, ResponseScore
 import streamlit as st
 
 def _use_groq() -> bool:
-    return bool(st.secrets["GROQ_API_KEY"] or os.environ.get("GROQ_API_KEY"))
+    return bool(st.secrets["GROQ_API_KEY"])
 
 
 def _use_google() -> bool:
-    return bool(st.secrets["GOOGLE_API_KEY"] or os.environ.get("GOOGLE_API_KEY"))
+    return bool(st.secrets["GOOGLE_API_KEY"])
 
 
 class QASystem:
@@ -39,7 +39,7 @@ class QASystem:
                 self._groq_llm = ChatGroq(
                     model="llama-3.3-70b-versatile",
                     temperature=0,
-                    groq_api_key=os.getenv("GROQ_API_KEY")
+                    groq_api_key=st.secrets["GROQ_API_KEY"]
                 )
             return self._groq_llm
         if backend == "Gemini 2.5 Flash" and _use_google():
@@ -47,7 +47,7 @@ class QASystem:
                 self._google_llm = ChatGoogleGenerativeAI(
                     model="gemini-2.5-flash",
                     temperature=0,
-                    google_api_key=os.getenv("GOOGLE_API_KEY")
+                    google_api_key=st.secrets["GOOGLE_API_KEY"]
                 )
             return self._google_llm
 

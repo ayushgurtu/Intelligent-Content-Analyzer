@@ -111,6 +111,7 @@ def main():
     vs.reset()
     qa = get_qa_system()
     analytics = get_analytics()
+    analytics.clear_session_data()
 
     # API Keys section
     # with st.expander("API Keys & Options", expanded=False):

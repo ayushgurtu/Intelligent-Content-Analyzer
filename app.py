@@ -94,10 +94,10 @@ def render_header():
     # Display API key status
     col1, col2, col3 = st.columns(3)
     with col1:
-        groq_status = "✅" if st.secrets["GROQ_API_KEY"] else "❌"
+        groq_status = "✅" if os.getenv("GROQ_API_KEY") else "❌"
         st.caption(f"Groq API: {groq_status}")
     with col2:
-        google_status = "✅" if st.secrets["GOOGLE_API_KEY"] else "❌"
+        google_status = "✅" if os.getenv("GOOGLE_API_KEY") else "❌"
         st.caption(f"Google API: {google_status}")
     with col3:
         st.caption("LangChain: ✅")

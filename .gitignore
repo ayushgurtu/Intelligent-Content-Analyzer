@@ -78,6 +78,8 @@ test/__pycache__/
 #FAISS index
 faiss_index/
 
+.streamlit/
+
 # Ignore architecture diagrams and images (optional)
 # image/
 # docs/

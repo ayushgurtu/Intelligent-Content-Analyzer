@@ -38,8 +38,8 @@ A Retrieval-Augmented Generation (RAG) pipeline for question answering over user
    ```sh
    docker-compose up --build
    ```
-   Click on http://localhost:8501/ to access the streamlit application
-5. **Usage:**
+   After building and running the docker container, click on http://localhost:8501/ to access the containerised streamlit application.
+6. **Usage:**
    - Upload documents, process & index them, then ask questions via the web UI.
 
 ---

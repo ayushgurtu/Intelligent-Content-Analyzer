@@ -31,11 +31,6 @@ class QASystem:
         self._local_model = None
         self._response_scorer = ResponseScorer()
     
-    def _get_secret(key: str) -> str:
-        """Get secret from st.secrets or environment variables."""
-        if key in st.secrets:
-            return st.secrets[key]
-        return os.environ.get(key)
 
     def _get_llm(self, backend: str = "Llama 3.3 70B"):
         """Get LLM based on backend preference."""
@@ -44,7 +39,7 @@ class QASystem:
                 self._groq_llm = ChatGroq(
                     model="llama-3.3-70b-versatile",
                     temperature=0,
-                    groq_api_key=self._get_secret("GROQ_API_KEY")
+                    groq_api_key=os.getenv("GROQ_API_KEY")
                 )
             return self._groq_llm
         if backend == "Gemini 2.5 Flash" and _use_google():
@@ -52,7 +47,7 @@ class QASystem:
                 self._google_llm = ChatGoogleGenerativeAI(
                     model="gemini-2.5-flash",
                     temperature=0,
-                    google_api_key=self._get_secret("GOOGLE_API_KEY")
+                    google_api_key=os.getenv("GOOGLE_API_KEY")
                 )
             return self._google_llm
 

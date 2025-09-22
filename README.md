@@ -5,7 +5,7 @@
 A Retrieval-Augmented Generation (RAG) pipeline for question answering over user-uploaded documents. Designed for students, researchers, and educators, this system enables interactive Q&A, document summarization, and analytics on educational materials(PDF, DOCX, PPTX, TXT, HTML, CSV, JPG, PNG, JPEG, BMP, TIF, TIFF, WEBP, GIF, HEIC, HEIF).
 
 **Key Features:**
-- Multi-format document ingestion (PDF, Word, PowerPoint, HTML, TXT, CSV)
+- Multi-format document ingestion (PDF, Word, PowerPoint, HTML, TXT, CSV, JPG, PNG, JPEG, BMP, TIF, TIFF, WEBP, GIF, HEIC, HEIF)
 - Advanced text chunking and preprocessing
 - Embedding with Google Generative AI (Gemini)
 - Fast vector search using FAISS

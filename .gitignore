@@ -83,3 +83,4 @@ faiss_index/
 # Ignore architecture diagrams and images (optional)
 # image/
 # docs/
+.vercel

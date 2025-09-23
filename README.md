@@ -73,6 +73,7 @@ Deployed WebApp URL: https://mini-project-xc87hpbqtazmnthpxcabgt.streamlit.app/
 - **Google Generative AI (Gemini):** Chosen for high-quality, multilingual embeddings and LLM support.
 - **Groq Llama 3.3 70B:** Fast, cost-effective LLM alternative.
 - **Alternatives Considered:**
+  
 | Option | Examples | Pros | Cons | Decision |
 |--------|----------|------|------|----------|
 | **OpenAI GPT-4** | API | High accuracy, strong reasoning | High cost, API latency, rate limits | ❌ Not chosen — too costly for production |

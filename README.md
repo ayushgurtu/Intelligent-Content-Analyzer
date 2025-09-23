@@ -72,7 +72,16 @@ Deployed WebApp URL: https://mini-project-xc87hpbqtazmnthpxcabgt.streamlit.app/
 - **FAISS:** High-performance vector search for scalable retrieval.
 - **Google Generative AI (Gemini):** Chosen for high-quality, multilingual embeddings and LLM support.
 - **Groq Llama 3.3 70B:** Fast, cost-effective LLM alternative.
-- **Alternatives Considered:** OpenAI GPT-4 (higher cost), local models (lower accuracy), other embedding models (less context length).
+- **Alternatives Considered:**
+  ### Alternatives Considered
+
+| Option | Examples | Pros | Cons | Decision |
+|--------|----------|------|------|----------|
+| **OpenAI GPT-4** | API | High accuracy, strong reasoning | High cost, API latency, rate limits | ❌ Not chosen — too costly for production |
+| **Google Gemini 2.5** | API | Strong multimodal capabilities, good reasoning, integrates well with Google ecosystem | Early-stage availability, evolving API, cost considerations | ❌ Not chosen — evaluated but not used due to API stability and cost |
+| **Local LLMs** | LLaMA-2, Falcon, MPT | Fully private, no API dependency, lower variable cost once deployed | GPU hosting required, infra complexity, weaker multi-doc reasoning | ❌ Not chosen — infra overhead + lower accuracy |
+| **Alternative Embedding Models** | SentenceTransformers (`all-MiniLM-L6-v2`, `multi-qa-mpnet-base-dot-v1`), Cohere (`embed-multilingual-light`) | Fast, lightweight, multilingual options, good for semantic search | Limited context length, lower accuracy for domain-specific text, API costs (Cohere) | ❌ Not chosen — performance weaker vs. chosen embedding model |
+
 - **Trade-offs:** Gemini offers strong accuracy and context length; Groq provides speed and cost savings. Both are selectable in the UI.
 
 ---

@@ -59,7 +59,7 @@ Deployed WebApp URL: https://mini-project-xc87hpbqtazmnthpxcabgt.streamlit.app/
 6. **Scoring & Analytics:** Answers are scored for quality; analytics and visualizations are provided.
 
 **Architecture Decisions:**
-- **Document Types:** Supports PDF, DOCX, PPTX, TXT, HTML, CSV via modular loaders (`utils/document_loader.py`).
+- **Document Types:** Supports PDF, DOCX, PPTX, TXT, HTML, CSV, JPG, PNG, JPEG, BMP, TIF, TIFF, WEBP, GIF, HEIC, HEIF via modular loaders (`utils/document_loader.py`).
 - **Chunking & Retrieval:** Uses configurable text splitters and FAISS for efficient similarity search.
 - **Modularity:** Separate modules for document loading, preprocessing, vector storage, QA, and analytics.
 

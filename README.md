@@ -27,7 +27,7 @@ Deployed WebApp URL: https://mini-project-xc87hpbqtazmnthpxcabgt.streamlit.app/
    pip install -r requirements.txt
    ```
 3. **Configure environment variables:**
-   - Copy `env.example` to `.env` and add your API keys:
+   - Copy `env.example` to `.env` and `.streamlit\secrets.toml` and add your API keys:
      ```
      GROQ_API_KEY=your_groq_api_key
      GOOGLE_API_KEY=your_google_api_key

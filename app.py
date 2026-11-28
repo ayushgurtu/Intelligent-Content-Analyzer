@@ -10,6 +10,7 @@ from utils.text_preprocessor import preprocess_documents, chunk_documents, creat
 from utils.vector_store import VectorStore
 from utils.qa_engine import QASystem
 from utils.analytics import ResponseAnalytics
+from utils.config import get_secret
 
 
 st.set_page_config(page_title="RAG QA for Students", page_icon="📚", layout="wide")
@@ -94,10 +95,10 @@ def render_header():
     # Display API key status
     col1, col2, col3 = st.columns(3)
     with col1:
-        groq_status = "✅" if st.secrets["GROQ_API_KEY"] else "❌"
+        groq_status = "✅" if get_secret("GROQ_API_KEY") else "❌"
         st.caption(f"Groq API: {groq_status}")
     with col2:
-        google_status = "✅" if st.secrets["GOOGLE_API_KEY"] else "❌"
+        google_status = "✅" if get_secret("GOOGLE_API_KEY") else "❌"
         st.caption(f"Google API: {google_status}")
     with col3:
         st.caption("LangChain: ✅")

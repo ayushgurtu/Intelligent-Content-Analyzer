@@ -1,4 +1,5 @@
 from utils.response_scorer import Reranker
+from utils.config import get_secret
 import os
 import pickle
 from typing import List, Dict, Any, Optional
@@ -26,7 +27,7 @@ class VectorStore:
         if self._embeddings is not None:
             return self._embeddings
         
-        api_key = os.environ.get("GOOGLE_API_KEY")
+        api_key = get_secret("GOOGLE_API_KEY")
         if not api_key:
             raise RuntimeError("GOOGLE_API_KEY not set for embeddings.")
         
